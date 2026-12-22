@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sapientiaskill.netlify.app/sitemap.xml

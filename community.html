@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#f4f0e7" name="theme-color"/><meta name="description" content="Присоединяйся к пространству любознательных людей, делись идеями и помогай развивать Sapientia."/><title>Сообщество — Sapientia</title><style>
+    :root {
+      --paper: #f4f0e7;
+      --paper-deep: #ebe5d8;
+      --ink: #303b33;
+      --muted: #68736a;
+      --sage: #aab9a4;
+      --sage-dark: #647a68;
+      --sage-pale: #dce3d6;
+      --clay: #bd8068;
+      --clay-pale: #ead2c4;
+      --line: rgba(57, 70, 59, .14);
+      --white: #fbf9f4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow: 0 22px 60px rgba(58, 65, 53, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(244, 240, 231, .92);
+    }
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 36px; height: 36px; border: 1px solid var(--sage-dark);
+      border-radius: 50%; display: grid; place-items: center;
+      color: var(--sage-dark); font-family: var(--serif); font-size: 21px;
+      font-style: italic;
+    }
+    .brand-name { font-family: var(--serif); font-size: 22px; letter-spacing: .12em; }
+    .brand-caption { display: block; margin-top: -5px; color: var(--muted); font-size: 9px; letter-spacing: .19em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 30px; color: #59645b; font-size: 13px; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: var(--clay); }
+    .header-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 21px; border-radius: 999px;
+      background: var(--sage-dark); color: #fffdf8; font-size: 13px;
+      letter-spacing: .02em; border: 1px solid var(--sage-dark);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .header-cta:hover, .button:hover { transform: translateY(-2px); background: #526a57; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; border-radius: 50%; width: 42px; height: 42px; color: var(--ink); }
+    .hero { padding: 82px 0 88px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 54px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--sage-dark); font-size: 11px; letter-spacing: .16em;
+      text-transform: uppercase; font-weight: 650;
+    }
+    .eyebrow:before { content: ""; width: 27px; height: 1px; background: var(--clay); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 22px 0 22px; max-width: 610px;
+      font: 400 clamp(44px, 5.7vw, 72px)/1.07 var(--serif);
+      letter-spacing: -.045em;
+    }
+    h1 em { color: var(--sage-dark); font-weight: 400; }
+    .hero-copy { max-width: 470px; color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 31px; }
+    .text-link { font-size: 13px; color: var(--sage-dark); border-bottom: 1px solid rgba(100,122,104,.45); padding-bottom: 4px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 45px; color: #778076; font-size: 11px; letter-spacing: .04em; }
+    .note-dot { width: 7px; height: 7px; background: var(--clay); border-radius: 50%; }
+    .hero-art {
+      min-height: 475px; position: relative; display: grid; place-items: center;
+      isolation: isolate;
+    }
+    .art-halo {
+      position: absolute; width: min(430px, 90%); aspect-ratio: 1;
+      border-radius: 50%; background: #e6e8dc; z-index: -2;
+    }
+    .art-halo:before, .art-halo:after {
+      content: ""; position: absolute; border: 1px solid rgba(100,122,104,.25); border-radius: 50%;
+      inset: 22px;
+    }
+    .art-halo:after { inset: 43px; border-style: dashed; opacity: .7; }
+    .book-card {
+      width: min(360px, 82%); min-height: 360px; padding: 37px 34px 30px;
+      background: var(--white); border: 1px solid rgba(90,105,87,.13);
+      border-radius: 48% 48% 18px 18px / 36% 36% 18px 18px;
+      box-shadow: var(--shadow); text-align: center; position: relative;
+      transform: rotate(-2deg);
+    }
+    .book-kicker { color: var(--clay); font: italic 15px var(--serif); }
+    .book-title { margin: 14px 0 8px; font: 400 34px/1.1 var(--serif); letter-spacing: .08em; }
+    .book-sub { color: var(--muted); font: italic 15px var(--serif); }
+    .book-illustration { width: 100%; max-width: 230px; height: 155px; margin: 15px auto 8px; display: block; }
+    .book-foot { color: #879084; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .floating-tag {
+      position: absolute; padding: 12px 17px; background: rgba(251,249,244,.94);
+      border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(58,65,53,.06);
+      color: #68766a; font: italic 14px var(--serif);
+    }
+    .tag-one { top: 72px; right: 0; transform: rotate(5deg); }
+    .tag-two { bottom: 60px; left: 0; transform: rotate(-6deg); }
+    .leaf { position: absolute; width: 100px; opacity: .7; z-index: -1; }
+    .leaf-left { left: 1%; top: 52px; transform: rotate(-25deg); }
+    .leaf-right { right: 2%; bottom: 18px; transform: rotate(28deg) scaleX(-1); }
+    .section { padding: 82px 0; }
+    .section-soft { background: #eeeadf; }
+    .section-heading { max-width: 640px; margin: 0 auto 43px; text-align: center; }
+    .section-heading h2 { margin: 14px 0 12px; font: 400 clamp(32px, 4vw, 46px)/1.15 var(--serif); letter-spacing: -.03em; }
+    .section-heading p { color: var(--muted); font-size: 14px; }
+    .manifesto { max-width: 790px; margin: 0 auto; text-align: center; }
+    .quote-mark { color: var(--clay); font: 58px/.7 var(--serif); }
+    .manifesto blockquote { margin: 20px 0; font: 400 clamp(25px, 3.4vw, 38px)/1.35 var(--serif); }
+    .manifesto p { max-width: 570px; margin: 0 auto; color: var(--muted); font-size: 14px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step {
+      min-height: 220px; padding: 27px 27px 25px; background: var(--white);
+      border: 1px solid var(--line); border-radius: 15px;
+    }
+    .step-number { color: var(--clay); font: italic 17px var(--serif); }
+    .step h3 { margin: 24px 0 9px; font: 400 23px var(--serif); }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .course-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .course-card {
+      display: flex; align-items: flex-start; gap: 20px; padding: 24px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(251,249,244,.65);
+    }
+    .course-icon { flex: 0 0 54px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--sage-pale); color: var(--sage-dark); font: 24px var(--serif); }
+    .course-card h3 { margin: 2px 0 6px; font: 400 21px var(--serif); }
+    .course-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .coming { display: inline-block; margin-top: 10px; color: var(--clay); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+    .community {
+      position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 30px; padding: 48px 54px; border-radius: 18px;
+      background: #dfe5d9;
+    }
+    .community:after { content: "✳"; position: absolute; right: 215px; top: -60px; font: 210px var(--serif); color: rgba(100,122,104,.09); }
+    .community h2 { max-width: 550px; margin: 12px 0; font: 400 clamp(30px, 4vw, 43px)/1.15 var(--serif); }
+    .community p { max-width: 520px; margin: 0; color: #68756a; font-size: 14px; }
+    .community .button { position: relative; z-index: 1; white-space: nowrap; }
+    .site-footer { padding: 35px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #788176; font-size: 11px; }
+    .footer-note { font: italic 14px var(--serif); color: var(--sage-dark); }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 36px, 620px); }
+      .header-inner { min-height: 72px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .header-cta { display: none; }
+      .nav {
+        display: none; position: absolute; top: 71px; left: 0; right: 0;
+        padding: 18px 24px 22px; background: var(--paper); border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 17px;
+      }
+      .nav.open { display: flex; }
+      .hero { padding: 55px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-copy { font-size: 15px; }
+      .hero-art { min-height: 390px; margin-top: 3px; }
+      .book-card { min-height: 315px; padding-top: 30px; }
+      .book-illustration { height: 125px; }
+      .tag-one { right: 1%; top: 35px; }
+      .tag-two { left: 0; bottom: 34px; }
+      .section { padding: 62px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .step h3 { margin-top: 14px; }
+      .course-preview { grid-template-columns: 1fr; }
+      .community { grid-template-columns: 1fr; padding: 34px 27px; }
+      .community:after { right: 0; }
+      .community .button { justify-self: start; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 30px); }
+      .brand-name { font-size: 19px; }
+      h1 { font-size: 45px; }
+      .hero-art { min-height: 340px; }
+      .book-card { width: 78%; min-height: 285px; padding: 27px 20px 22px; }
+      .book-title { font-size: 29px; }
+      .book-illustration { height: 110px; }
+      .floating-tag { font-size: 12px; padding: 10px 13px; }
+      .tag-one { top: 25px; }
+      .tag-two { bottom: 23px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  
+    .page-hero { padding: 78px 0 62px; }
+    .page-hero h1 { max-width: 850px; }
+    .page-lead { max-width: 690px; color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .page-kicker { color: var(--clay); font: italic 15px var(--serif); }
+    .content-narrow { max-width: 860px; margin: 0 auto; }
+    .steps-list { display: grid; gap: 18px; }
+    .guide-step { display: grid; grid-template-columns: 76px 1fr; gap: 22px; padding: 27px 30px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .guide-number { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--sage-pale); color: var(--sage-dark); font: italic 21px var(--serif); }
+    .guide-step h2 { margin: 1px 0 8px; font: 400 25px var(--serif); }
+    .guide-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .guide-step ul { margin: 12px 0 0; padding-left: 19px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .note-panel { padding: 29px 32px; border-radius: 16px; background: #dfe5d9; }
+    .note-panel h2 { margin: 0 0 9px; font: 400 26px var(--serif); }
+    .note-panel p { margin: 0; color: #68756a; font-size: 14px; line-height: 1.8; }
+    .principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .principle { padding: 25px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); }
+    .principle-mark { color: var(--clay); font: italic 25px var(--serif); }
+    .principle h3 { margin: 13px 0 8px; font: 400 22px var(--serif); }
+    .principle p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .community-art { min-height: 260px; display: grid; place-items: center; position: relative; }
+    .community-orbit { width: min(300px,75vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(100,122,104,.3); display:grid;place-items:center; position:relative; background:radial-gradient(circle,#e8eadf 0 38%,transparent 39%); }
+    .community-orbit:before,.community-orbit:after { content:""; position:absolute; inset:22px; border:1px dashed rgba(100,122,104,.28); border-radius:50%; }
+    .community-orbit:after { inset:48px; border-style:solid; }
+    .orbit-word { z-index:1; text-align:center; font:italic 25px var(--serif); color:var(--sage-dark); }
+    .community-orbit .spark { position:absolute; color:var(--clay); font-size:22px; }
+    .community-orbit .s1 { top:15px; left:48%; }.community-orbit .s2 { right:10px; top:48%; }.community-orbit .s3 { bottom:16px; left:27%; }
+    .coming-panel { text-align:center; padding:48px 34px; border-radius:18px; background:#dfe5d9; }
+    .coming-panel .eyebrow { justify-content:center; }
+    .coming-panel h2 { margin:15px auto 12px; max-width:650px; font:400 clamp(29px,4vw,43px)/1.2 var(--serif); }
+    .coming-panel p { max-width:630px; margin:0 auto; color:#68756a; font-size:14px; line-height:1.85; }
+    .coming-label { display:inline-block; margin-top:23px; padding:8px 14px; border:1px solid rgba(100,122,104,.25); border-radius:999px; color:var(--sage-dark); font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
+    @media(max-width:800px){.page-hero{padding:55px 0 38px}.guide-step{grid-template-columns:52px 1fr;gap:15px;padding:22px 19px}.guide-number{width:48px;height:48px}.principles{grid-template-columns:1fr}.community-art{min-height:220px}.note-panel{padding:25px 22px}}
+
+.brand-logo{display:block;width:154px;height:auto;max-height:64px;object-fit:contain;object-position:left center}
+.site-footer a:hover,.footer-inner a:hover{color:var(--clay)}
+@media(max-width:850px){.brand-logo{width:128px;max-height:54px}}
+
+.footer-links{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;font-size:11px;color:var(--sage-dark)}
+.footer-links a{border-bottom:1px solid rgba(100,122,104,.28);padding-bottom:2px}
+@media(max-width:700px){.footer-links{gap:12px}}
+.community-join .wrap{padding:36px 40px;background:#dfe5d9;border-radius:18px}.community-join h2{font:400 clamp(28px,4vw,40px) var(--serif);margin-bottom:10px}.community-join p{max-width:650px;color:var(--muted)}</style><meta name="robots" content="index,follow,max-image-preview:large"/><link rel="canonical" href="https://sapientiaskill.netlify.app/community.html"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Sapientia"/><meta property="og:title" content="Сообщество Sapientia — знания объединяют"/><meta property="og:description" content="Присоединяйся к пространству любознательных людей, делись идеями и помогай развивать Sapientia."/><meta property="og:url" content="https://sapientiaskill.netlify.app/community.html"/><meta property="og:image" content="https://sapientiaskill.netlify.app/assets/sapientia-logo.svg"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sapientia", "url": "https://sapientiaskill.netlify.app/community.html", "description": "Присоединяйся к пространству любознательных людей, делись идеями и помогай развивать Sapientia.", "inLanguage": "ru"}</script>
+<style>.footer-links{gap:12px 16px!important;align-items:center}.footer-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border:1px solid rgba(100,122,104,.25);border-radius:999px;background:rgba(251,249,244,.65);font-size:12px;text-decoration:none}.donation-callout{max-width:330px;padding:13px 15px;border:1px solid rgba(189,128,104,.45);border-radius:14px;background:linear-gradient(135deg,rgba(251,249,244,.95),rgba(223,229,217,.72));text-align:center}.donation-callout p{margin:0 0 9px;font:italic 13px/1.5 Georgia,serif;color:#596b5b}.footer-links .donate-link{background:#dfe5d9;border:1px solid #aab9a4;padding:11px 17px;font-weight:650;color:#405b47}.footer-links svg{flex:0 0 auto}.footer-inner,.footinner{row-gap:15px!important}.footer-inner>span,.footinner>span{line-height:1.65}@media(max-width:700px){.footer-links{width:100%;display:grid!important;grid-template-columns:1fr 1fr;gap:9px!important}.footer-links a{width:100%;min-height:44px}.donation-callout{grid-column:1/-1;width:100%;max-width:none}.footer-links .donate-link{grid-column:1/-1}.footer-inner,.footinner{padding-bottom:8px}}
+</style>
+</head><body><header class="site-header"><div class="wrap header-inner">
+<a aria-label="Sapientia — главная" class="brand" href="index.html"><img alt="Sapientia — пространство открытых знаний" class="brand-logo" src="assets/sapientia-logo.svg"/></a>
+<nav aria-label="Основная навигация" class="nav" id="mainNav"><a href="index.html">Главная</a><a href="courses.html">Курсы</a><a href="how-to-use.html">Как пользоваться</a><a class="active" href="community.html">Сообщество</a></nav>
+<a class="header-cta" href="courses.html">Найти знания ↗</a><button aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" id="menuToggle">☰</button>
+</div></header><main><section class="page-hero"><div class="wrap"><span class="eyebrow">Люди, которых объединяет интерес</span><h1>Учиться интереснее <em>вместе.</em></h1><p class="page-lead">Sapientia задумывается не только как навигатор по открытым знаниям, но и как место встречи людей, которым хочется узнавать больше, делиться открытиями и поддерживать друг друга.</p></div></section>
+<section class="section section-soft"><div class="wrap"><div class="community-art"><div class="community-orbit"><span class="orbit-word">learn<br/>together</span><span class="spark s1">✳</span><span class="spark s2">✧</span><span class="spark s3">✳</span></div></div><div class="section-heading" style="margin-bottom:0"><span class="eyebrow">Наша идея</span><h2>Не соревнование. Не гонка. Путь, который можно разделить.</h2><p>Мы верим, что знания становятся ещё ценнее, когда ими делятся. Здесь важны не регалии и не скорость, а искренний интерес, уважение и готовность помочь друг другу.</p></div></div></section>
+<section class="section"><div class="wrap"><div class="principles">
+<article class="principle"><span class="principle-mark">01 / Открытость</span><h3>Место для каждого</h3><p>Любой возраст, опыт и точка старта. Не нужно быть экспертом, чтобы задавать вопросы и учиться новому.</p></article>
+<article class="principle"><span class="principle-mark">02 / Поддержка</span><h3>Расти вместе</h3><p>Делиться полезными находками, помогать разобраться в сложном и радоваться успехам друг друга.</p></article>
+<article class="principle"><span class="principle-mark">03 / Любознательность</span><h3>Открывать больше</h3><p>Обсуждать идеи, пробовать новые направления и находить неожиданные связи между знаниями.</p></article>
+</div></div></section>
+<section class="section section-soft"><div class="wrap"><div class="coming-panel"><span class="eyebrow">Сообщество формируется</span><h2>Мы только начинаем собирать это пространство.</h2><p>Сейчас мы продумываем, каким будет комьюнити Sapientia: как участники смогут знакомиться, создавать учебные группы, делиться опытом и проходить путь обучения вместе. Не хотим запускать площадку ради галочки — хотим подготовить место, в котором действительно будет хорошо людям.</p><span class="coming-label">Скоро расскажем больше</span></div></div></section>
+<section class="section section-soft" id="reviews"><div class="wrap"><div class="section-heading"><span class="eyebrow">Опыт и впечатления</span><h2>Отзывы о Sapientia</h2><p>Мы только начинаем собирать обратную связь. Здесь будут появляться отзывы людей о самой платформе — после проверки и с согласия авторов.</p></div><div class="reviews-empty"><span aria-hidden="true">✧</span><strong>Первые истории ещё впереди.</strong><p>Если ты уже пользовался Sapientia, расскажи, что оказалось полезным и что можно улучшить.</p><a href="#feedback">Оставить отзыв ↓</a></div></div></section>
+<style>.reviews-empty{max-width:760px;margin:22px auto 0;padding:27px;text-align:center;border:1px dashed rgba(100,122,104,.35);border-radius:15px;background:rgba(251,249,244,.65)}.reviews-empty>span{display:block;color:#bd8068;font:28px Georgia}.reviews-empty strong{display:block;margin:7px 0;font:400 23px Georgia;color:#303b33}.reviews-empty p{margin:0 auto 12px;max-width:560px;color:#68736a;font-size:12px}.reviews-empty a{color:#647a68;font-size:12px;border-bottom:1px solid rgba(100,122,104,.35)}</style>
+<section class="section section-soft" id="feedback"><div class="wrap"><div class="section-heading"><span class="eyebrow">Помоги Sapientia стать лучше</span><h2>Твой голос важен.</h2><p>Поделись впечатлением о платформе, предложи идею или сообщи о технической ошибке. Сообщения отправляются через почтовое приложение и рассматриваются вручную.</p></div><div class="feedback-grid"><form class="feedback-form" id="feedbackForm"><h3>Обратная связь</h3><label for="feedbackType">Тема сообщения</label><select id="feedbackType" required><option value="Отзыв о Sapientia">Отзыв о Sapientia</option><option value="Идея или предложение">Идея или предложение</option><option value="Сообщение об ошибке">Сообщение об ошибке</option><option value="Отзыв о курсе">Отзыв о курсе</option></select><label for="feedbackCourse">Название курса (если относится к курсу)</label><input id="feedbackCourse" type="text" maxlength="160" placeholder="Название курса — необязательно"/><label for="feedbackMessage">Сообщение</label><textarea id="feedbackMessage" rows="5" maxlength="3000" required placeholder="Расскажи, что думаешь..."></textarea><label for="feedbackName">Как к тебе обращаться (необязательно)</label><input id="feedbackName" type="text" maxlength="80" placeholder="Имя или псевдоним"/><button class="button" type="submit">Подготовить письмо ↗</button><p class="form-note">Форма не отправляет данные на сервер и не публикует отзывы автоматически. Перед отправкой ты сможешь проверить письмо в своём почтовом приложении.</p></form><aside class="feedback-side"><h3>Как мы работаем с отзывами</h3><p>Отзывы о Sapientia и впечатления о сторонних курсах — разные вещи. Мы будем разделять их и публиковать только после проверки и согласия автора.</p><h3>Наши принципы</h3><ul><li>Не публикуем личные данные без разрешения.</li><li>Не размещаем вымышленные отзывы.</li><li>Сообщения об ошибках используем для улучшения платформы.</li></ul><a href="mailto:shvey38@gmail.com?subject=Sapientia%20%E2%80%94%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C">Написать напрямую ↗</a></aside></div></div></section>
+<style>.feedback-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:22px;margin-top:25px}.feedback-form,.feedback-side{padding:25px;background:#fbf9f4;border:1px solid rgba(57,70,59,.14);border-radius:15px}.feedback-form h3,.feedback-side h3{font:400 23px Georgia;margin:0 0 15px}.feedback-form label{display:block;margin:13px 0 6px;font-size:12px;color:#59645b}.feedback-form input,.feedback-form select,.feedback-form textarea{width:100%;padding:11px 12px;border:1px solid rgba(57,70,59,.18);border-radius:8px;background:#fffefa;color:#303b33;font:inherit;font-size:13px}.feedback-form textarea{resize:vertical}.feedback-form .button{margin-top:16px;cursor:pointer}.form-note{font-size:10px;color:#68736a;line-height:1.6;margin:12px 0 0}.feedback-side p,.feedback-side li{font-size:12px;color:#68736a;line-height:1.8}.feedback-side ul{padding-left:18px}.feedback-side a{color:#647a68;font-size:12px;border-bottom:1px solid rgba(100,122,104,.3)}@media(max-width:700px){.feedback-grid{grid-template-columns:1fr}.feedback-form,.feedback-side{padding:19px}}</style>
+<section class="section"><div class="wrap manifesto"><div class="quote-mark">“</div><blockquote>Знания открывают двери.<br/>А вместе интереснее идти дальше.</blockquote><p>Пусть Sapientia станет местом, где любознательность превращается в новые знания, знакомства и дружбу.</p></div></section><section class="section community-join"><div class="wrap"><h2>Продолжим знакомство в Telegram</h2><p>Присоединяйся к Sapientia: будем делиться открытиями, полезными материалами и постепенно создавать наше пространство вместе.</p><a class="button" href="https://t.me/sapientiacom" rel="noopener noreferrer" target="_blank">Открыть сообщество ↗</a></div></section></main><footer class="site-footer"><div class="wrap footer-inner"><a aria-label="Sapientia — главная" class="brand" href="index.html"><img alt="Sapientia — пространство открытых знаний" class="brand-logo" src="assets/sapientia-logo.svg"/></a><span class="footer-note">Знания объединяют.</span><span>© <span id="year"></span> Sapientia · Сделано с любознательностью<br/><span>Designed &amp; developed by SHVĒY Creative Studio</span></span><div class="footer-links"><a href="https://t.me/sapientiacom" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M21.7 3.3 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.6c.9-.3 1.7.2 1.3.7Z"/></svg><span>Telegram</span></a><div class="donation-callout"><p>Поддерживая Sapientia, ты помогаешь делать качественное образование доступнее.</p><a class="donate-link" href="https://spasibomir.ru/pay/37099" rel="noopener noreferrer" target="_blank">Поддержать проект ↗</a></div><a href="mailto:shvey38@gmail.com">Написать нам</a></div></div></footer>
+<script>const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));document.getElementById('year').textContent=new Date().getFullYear();
+const feedbackForm=document.getElementById('feedbackForm');if(feedbackForm){feedbackForm.addEventListener('submit',e=>{e.preventDefault();const type=document.getElementById('feedbackType').value,course=document.getElementById('feedbackCourse').value.trim(),message=document.getElementById('feedbackMessage').value.trim(),name=document.getElementById('feedbackName').value.trim();if(!message)return;const subject=encodeURIComponent('Sapientia — '+type);const body=encodeURIComponent('Тема: '+type+'\nКурс: '+(course||'не указан')+'\nАвтор: '+(name||'не указан')+'\n\n'+message+'\n\nОтправлено через форму обратной связи Sapientia.');window.location.href='mailto:shvey38@gmail.com?subject='+subject+'&body='+body;});}</script></body></html>
